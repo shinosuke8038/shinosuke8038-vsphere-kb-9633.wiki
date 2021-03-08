@@ -146,9 +146,9 @@ simplenote画面の右上の6つあるアイコンのうち一番左のアイコ
 行頭に半角数字と「スペース」を入れる  
 ※番号は連番でしか使用できない模様  
 
-\1. Ordered 1  
-\2. Ordered 2  
-\3. Ordered 3  
+1. Ordered 1  
+2. Ordered 2  
+3. Ordered 3  
 
 1. Ordered 1
 2. Ordered 2
