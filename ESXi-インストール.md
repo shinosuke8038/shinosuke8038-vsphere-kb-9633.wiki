@@ -23,9 +23,9 @@ PXE、Auto Deployに関しては環境が必要となるため
 
 <br>
 
-![Fujitsu-Custom-ISO](https://user-images.githubusercontent.com/80091868/110273217-6dcdca00-800f-11eb-8b24-7fec91d51c4a.JPG)
+<img src="https://user-images.githubusercontent.com/80091868/110273217-6dcdca00-800f-11eb-8b24-7fec91d51c4a.JPG" width="60%">
 
-<br>
+<br><br>
 
 # ２．ブータブルUSBの作成
 ESXiをインストールする際の媒体としては複数あるかと思いますが  
@@ -35,19 +35,41 @@ ESXiをインストールする際の媒体としては複数あるかと思い�
 
 私は[Rufus](https://rufus.ie/ja_JP.html)を使用してブータブルUSBを作成しました。  
 1. PCにUSBメモリを差し込み、Rufusを起動  
-2. デバイスにUSBメモリを選択  
-3. ブートの種類は「ISOイメージ」を選択し、右の「選択」ボタンをクリックし、ESXiインストーラを選択  
+2. 「デバイス」にUSBメモリを選択  
+3. 「ブートの種類」は「ISOイメージ」を選択し、右の「選択」ボタンをクリックし、ESXiインストーラを選択  
 4. ボリュームラベルを必要に応じて変更  
 5. 「スタート」ボタンをクリックし、イメージをUSBメモリに展開  
 
 <br>
 
-![rufus-002](https://user-images.githubusercontent.com/80091868/110274793-0580e780-8013-11eb-9381-82daf934e486.JPG)
+<img src="https://user-images.githubusercontent.com/80091868/110274793-0580e780-8013-11eb-9381-82daf934e486.JPG" width="40%">  
+
+<br><br>
+
+# ３．対話型インストールの実行
+ESXiをインストールするための準備ができたのでいよいよインストール開始です。  
+1. ブータブルUSBをサーバに差し込みUEFI・BIOSを起動します。
+2. USBデバイスを起動デバイスとして選択します。
 
 <br>
 
-# ３．対話型インストールの実行
+インストーラが起動したら指示に従ってインストールを進行します。  
+1. 「Welcome to the VMware ESXi 7.0.0 Installation」と表示されたら[Enter]キーを押下します。  
+2. 「End User License Agreement (EULA)」と表示されたら[F11]キーを押下します。  
+3. 「Select a Disk to Install or Upgrade」と表示されたらインストール先のディスクを選択し、[Enter]キーを押下します。  
+4. 「Please select a keyboard layout」と表示されたら「Japanese」を選択し、[Enter]キーを押下します。    
+5. 「Enter a root password」と表示されたら、rootパスワードを入力し、[Enter]キーを押下します。  
+6. 「Confirm　Install」と表示されたら、[F11]キーを押下します。  
+7. 「Installing ESXi 7.0.0」が表示されたら、インストールの進行度が100%になるのを待ちます。
+9. 「Installation Complete」が表示されたら、[Enter]キーを押下します。
+10. ESXiが再起動するのを待ちます。
+11. 以下画面が表示されたら起動完了です。
 
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110278565-d2daed00-801a-11eb-85aa-de382a930cd4.JPG" width="50%">  
+
+<br>
 
 
 
