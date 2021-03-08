@@ -117,8 +117,6 @@ Code Block
 \+ Plus 2  
 \* Asterisk 1  
 \* Asterisk 2  
-\• Bullet 1  
-\• Bullet 2  
 
 - Dash 1
 - Dash 2
@@ -126,8 +124,6 @@ Code Block
 + Plus 2
 * Asterisk 1
 * Asterisk 2
-• Bullet 1
-• Bullet 2
 
 <br><br><br>
 
