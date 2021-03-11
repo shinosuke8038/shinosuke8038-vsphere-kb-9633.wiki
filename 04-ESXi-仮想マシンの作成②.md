@@ -215,10 +215,10 @@ CD/DVD メディア | CentOSのISOファイルを指定
 
 <br>
 
+<img src="https://user-images.githubusercontent.com/80091868/110723104-e07cb680-8256-11eb-94ad-9022ea5210f8.png" width="80%">
+
 <br><br>
 
-
-
-
-
 # あとがき
+次項：[[「05 DNSサーバ構築」|05 DNSサーバ構築]]
+
