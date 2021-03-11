@@ -98,11 +98,127 @@ CD/DVD メディア | CentOSのISOファイルを指定
 
 # ２．CentOS8のインストール準備
 
-1. 
-2. 
-3. 
-4. 
-5. 
-6. 
+1. 「日本語」を選択し、「続行」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721595-34d26700-8254-11eb-9f24-0a39c87b9096.png" width="80%">
+
+<br><br>
+
+2. 「時刻と日付」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721600-36039400-8254-11eb-8329-e7a47afae5bf.png" width="80%">
+
+<br><br>
+
+3. 地図上の日本をクリックし、「完了」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721601-369c2a80-8254-11eb-8c99-eccdd0e09f6b.png" width="80%">
+
+<br><br>
+
+
+4. 「root パスワード」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721604-3734c100-8254-11eb-9f7a-ec28475df616.png" width="80%">
+
+<br><br>
+
+5. パスワードを入力し、「完了」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721606-37cd5780-8254-11eb-90f4-7afbec709811.png" width="80%">
+
+<br><br>
+
+6. 「インストール先」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721608-37cd5780-8254-11eb-8b4e-d3205ac80964.png" width="80%">
+
+<br><br>
+
+7. インストール先を変更せず、「完了」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721610-3865ee00-8254-11eb-9ccf-62e72fae5274.png" width="80%">
+
+<br><br>
+
+8. 「ソフトウェアの選択」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721613-38fe8480-8254-11eb-91f9-664f930f2b36.png" width="80%">
+
+<br><br>
+
+9. 「選択した環境用のその他のソフトウェア」から必要となる機能を選択し、「完了」をクリックします。  
+本項では以下のソフトウェアを選択しています。
+    - ファイルとストレージサーバー
+    - ネットワークファイルシステムクライアント
+    - ネットワークサーバー
+    - ベーシック Web サーバー
+    - レガシーな UNIX 互換性
+    - 開発ツール
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721616-39971b00-8254-11eb-92ea-05d6c3452727.png" width="80%">
+
+<br><br>
+
+10. 「ネットワークとホスト名」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721621-3a2fb180-8254-11eb-8ca7-c8809b70bdc9.png" width="80%">
+
+<br><br>
+
+11. ホスト名を必要に応じて変更し、「完了」をクリックします。  
+本項ではホスト名を「centos8」に変更しています。  
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721622-3ac84800-8254-11eb-83e5-411b25ee7b65.png" width="80%">
+
+<br><br>
+
+12. 「インストールの開始」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721623-3ac84800-8254-11eb-9465-5a0733d660bd.png" width="80%">
+
+<br><br>
+
+13. インストールが完了するのを待ちます。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110721628-3b60de80-8254-11eb-8e39-d71754ff756d.png" width="80%">
+
+<br><br>
+
+14. 「システムの再起動」をクリックします。
+
+<br>
+
+<br><br>
+
+
+
+
 
 # あとがき
