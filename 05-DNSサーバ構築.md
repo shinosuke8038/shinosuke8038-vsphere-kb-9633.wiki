@@ -3,9 +3,14 @@
 
 <br>
 
-# １．OS設定
-1. 「アクティビティ」をクリックします。
-2. 「端末」をクリックします。
+# １．仮想マシン作成
+DNSサーバ用の仮想マシンを作成しましょう。
+
+項目 | 値 | 備考
+--- | --- | ---
+仮想マシン名 | vm-vnws01 | 
+Row 2 Column 1 | Row 2 Column 2 | Row 2 Column 3
+Row 3 Column 1 | Row 3 Column 2 | Row 3 Column 3
 
 # ２．DNSサーバ設定
 # ３．DNSクライアント設定
