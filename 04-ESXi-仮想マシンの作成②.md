@@ -4,7 +4,7 @@
 
 <br>
 
-# １．CentOS8のインストール準備
+# １．インストール準備
 
 1. 「ナビゲータ」-「仮想マシン」をクリックします。  
 ⇒仮想マシンの一覧画面が表示されます。 
@@ -76,7 +76,7 @@ CD/DVD メディア | CentOSのISOファイルを指定
 
 <br>
 
-<img src="https://user-images.githubusercontent.com/80091868/110607207-512bc080-81ce-11eb-82ef-b4e7d1ec55ba.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/110723502-7fa1ae00-8257-11eb-9ba6-c616f65df7ab.png" width="80%">
 
 <br><br>
 
@@ -96,7 +96,7 @@ CD/DVD メディア | CentOSのISOファイルを指定
 
 <br><br>
 
-# ２．CentOS8のインストール準備
+# ２．CentOS8 インストール
 
 1. 「日本語」を選択し、「続行」をクリックします。
 
@@ -216,6 +216,89 @@ CD/DVD メディア | CentOSのISOファイルを指定
 <br>
 
 <img src="https://user-images.githubusercontent.com/80091868/110723104-e07cb680-8256-11eb-94ad-9022ea5210f8.png" width="80%">
+
+<br><br>
+
+# ３．初期設定
+
+1. 「License Information」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724845-dd36fa00-8259-11eb-936d-dac737295c8f.png" width="80%">
+
+<br><br>
+
+2. 「ライセンス契約に同意します。」をチェックオンし、「完了」をクリックします。
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724842-dc9e6380-8259-11eb-93e6-6bf74bd82f44.png" width="80%">
+
+<br><br>
+
+3. 「設定の完了」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724840-dc9e6380-8259-11eb-9e71-c6fd5af084ef.png" width="80%">
+
+<br><br>
+
+4. 「ようこそ」画面で「次へ」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724838-dc05cd00-8259-11eb-9bfc-6e3472752178.png" width="80%">
+
+<br><br>
+
+5. 「プライバシー」画面で位置情報サービスをオフにし、「次へ」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724836-dc05cd00-8259-11eb-8993-fbbc1db74b22.png" width="80%">
+
+<br><br>
+
+6. 「オンラインアカウント」画面で設定をせず、「スキップ」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724830-dad4a000-8259-11eb-9dda-7ddc88157045.png" width="80%">
+
+<br><br>
+
+7. 「ユーザー情報」画面で「フルネーム」と「ユーザー名」を入力し、「次へ」をクリックします。  
+本項ではフルネーム及びユーザ名は「gui」と設定しています。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724851-de682700-8259-11eb-90e4-ed14d73f9b35.png" width="80%">
+
+<br><br>
+
+8. 「パスワード」画面でパスワードを入力し、「次へ」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724849-de682700-8259-11eb-9ed9-7a62cf17fda3.png" width="80%">
+
+<br><br>
+
+9. 「CentOS Stream を使い始める」をクリックします。
+
+<br>
+
+<img src="https://user-images.githubusercontent.com/80091868/110724848-ddcf9080-8259-11eb-800c-a41057c4ea14.png" width="80%">
+
+<br><br>
+
+10. 「初めて使う方へ」画面が表示されることを確認します。
+
+<br>
+
+
+<img src="https://user-images.githubusercontent.com/80091868/110725985-eb861580-825b-11eb-98d6-48555b3693c3.png" width="80%">
 
 <br><br>
 
