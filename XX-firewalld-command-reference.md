@@ -41,5 +41,8 @@ firewall-cmd --permanent --list-ports --zone=<ゾーン名> | 許可ポートの
 firewall-cmd --permanent --add-port=<ポート番号>/<tcp又はudp> --zone=<ゾーン名> | 許可ポートの追加
 firewall-cmd --permanent --remove-port=<ポート番号>/<tcp又はudp> --zone=<ゾーン名> | 許可ポートの削除
 firewall-cmd --permanent --list-sources --zone=<ゾーン名> | 許可IPアドレスの確認
-firewall-cmd --permanent --remove-source=X.X.X.X/XX --zone=<ゾーン名> | 許可IPアドレスの追加
+firewall-cmd --permanent --add-source=X.X.X.X/XX --zone=<ゾーン名> | 許可IPアドレスの追加
+firewall-cmd --permanent --remove-source=X.X.X.X/XX --zone=<ゾーン名> | 許可IPアドレスの削除
 firewall-cmd --permanent --list-rich-rules --zone=<ゾーン名> | リッチルールの確認
+firewall-cmd --permanent --add-rich-rule="rule family=ipv4 source address=X.X.X.X/XX <br> port protocol=<tcp又はudp> port=<ポート番号> accept" --zone=<ゾーン名> | リッチルールの追加
+firewall-cmd --permanent --remove-rich-rule="rule family=ipv4 source address=X.X.X.X/XX <br> port protocol=<tcp又はudp> port=<ポート番号> accept" --zone=<ゾーン名> | リッチルールの削除
