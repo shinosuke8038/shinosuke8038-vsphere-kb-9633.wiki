@@ -43,6 +43,7 @@ Disabled
 NAME    UUID                                  TYPE      DEVICE
 ens192  13ca4bc0-4318-4a64-91c6-de734450b2f3  ethernet  ens192
 [root@vnws01 ~]# nmcli con mod ens192 ipv4.method manual ipv4.address 172.16.3.11/24
+[root@vnws01 ~]# nmcli con mod ens192 autoconnect yes
 [root@vnws01 ~]# nmcli con up ens192
 Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/1)
 [root@vnws01 ~]# ip a
