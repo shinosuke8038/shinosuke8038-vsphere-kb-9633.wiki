@@ -152,6 +152,24 @@ ope01@vcli:~$ ip a
     inet6 fe80::46f:4ed8:2c8d:f0cd/64 scope link noprefixroute
        valid_lft forever preferred_lft forever
 ```
+
+5. NetworkManager 設定で DNS 処理を無効にする
+```
+ope01@vcli:~$ sudo vi /etc/NetworkManager/conf.d/90-dns-none.conf
+ope01@vcli:~$ sudo systemctl reload NetworkManager
+ope01@vcli:~$ sudo cat /etc/NetworkManager/conf.d/90-dns-none.conf
+[main]
+dns=none
+```
+
+6. 名前解決に使用するDNSサーバを指定
+```
+ope01@vcli:~$ sudo vi /etc/resolv.conf
+ope01@vcli:~$ sudo systemctl reload NetworkManager
+ope01@vcli:~$ sudo cat /etc/resolv.conf
+nameserver     172.16.3.11
+domain         tachyon.local
+```
  
 <br><br>
 
