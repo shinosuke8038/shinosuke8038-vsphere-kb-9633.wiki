@@ -170,6 +170,27 @@ ope01@vcli:~$ sudo cat /etc/resolv.conf
 nameserver     172.16.3.11
 domain         tachyon.local
 ```
+
+7. nsswitch.confの変更
+```
+ope01@vcli:~$ sudo cp -p /etc/nsswitch.conf /etc/nsswitch.conf_org
+ope01@vcli:~$ sudo vi /etc/nsswitch.conf
+ope01@vcli:~$ sudo cat /etc/nsswitch.conf
+passwd:           compat systemd
+group:            compat systemd
+shadow:           compat
+gshadow:          files
+
+hosts:            files dns mdns4_minimal [NOTFOUND=return] myhostname
+networks:         files
+
+protocols:        db files
+services:         db files
+ethers:           db files
+rpc:              db files
+
+netgroup:         nis
+```
  
 <br><br>
 
