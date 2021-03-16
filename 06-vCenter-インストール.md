@@ -130,18 +130,30 @@ ope01@vcli:~$ nmcli d
 DEVICE  TYPE      STATE    CONNECTION
 ens160  ethernet  切断済み  --
 lo      loopback  管理無し  --
-
-ope01@vcli:~$
-ope01@vcli:~$
-ope01@vcli:~$
-ope01@vcli:~$
-ope01@vcli:~$
+ope01@vcli:~$ nmcli con delete "有線接続 1"
+接続 '有線接続 1' (47abb2c6-8fa8-3177-b712-af1a2ca5042f) が正常に削除されました。
+ope01@vcli:~$ nmcli con add type ethernet con-name ens160 ifname ens160
+接続 'ens160' (7bf72aed-8eae-47fe-add8-6b74fb113fb9) が正常に追加されました。
+ope01@vcli:~$ nmcli con mod ens160 ipv4.method manual ipv4.address 172.16.3.15/24
+ope01@vcli:~$ nmcli con mod ens160 autoconnect yes
+ope01@vcli:~$ nmcli con up ens160
+接続が正常にアクティベートされました (D-Bus アクティブパス: /org/freedesktop/NetworkManager/ActiveConnection/22
+ope01@vcli:~$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host
+       valid_lft forever preferred_lft forever
+2: ens160: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 00:0c:29:2d:fd:c2 brd ff:ff:ff:ff:ff:ff
+    inet 172.16.3.15/24 brd 172.16.3.255 scope global noprefixroute ens160
+       valid_lft forever preferred_lft forever
+    inet6 fe80::46f:4ed8:2c8d:f0cd/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
 ```
  
-
-# ４．vCenterデプロイ準備
-
-# ５．vCenter GUI デプロイ
+<br><br>
 
 # あとがき
-次項：[[「06 vCenter インストール」|06 vCenter インストール]]  
+次項：[[「07 vCenter インストール②」|07 vCenter インストール②]]  
