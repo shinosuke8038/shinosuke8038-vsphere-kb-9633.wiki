@@ -142,14 +142,34 @@ class "pxeclients" {
 
 3. 「メニュー」-「Auto Deploy」を開きます。
 
+<img src="https://user-images.githubusercontent.com/80091868/111425149-11b52500-8736-11eb-9ed2-ce257c6b5df4.png" width="80%">
+
+<br><br>
+
 4. 「ソフトウェア デポ」をクリックします。
 
+<img src="https://user-images.githubusercontent.com/80091868/111425153-124dbb80-8736-11eb-828a-40d03096d88d.png" width="80%">
+
+<br><br>
+
 5. 「インポート」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/111425154-12e65200-8736-11eb-8716-e9f55b55efd4.png" width="80%">
+
+<br><br>
 
 6. 「参照」をクリックし、ダウンロードしたオフラインバンドルを選択します。  
 ソフトウェア デポの名前を入力し、「アップロード」をクリックします。
 
+<img src="https://user-images.githubusercontent.com/80091868/111425155-12e65200-8736-11eb-8c23-66cefc6e8721.png" width="80%">
+
+<br><br>
+
 7. インポートしたオフラインバンドルの情報が画面に表示されます。
+
+<img src="https://user-images.githubusercontent.com/80091868/111425157-137ee880-8736-11eb-8c70-f0ac79b9874f.png" width="80%">
+
+<br><br>
 
 
 
