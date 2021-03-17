@@ -12,6 +12,11 @@ DNSサーバ用の仮想マシンを作成しましょう。
 メモリ | 2GB | 
 ハードディスク | 32GB | 
 ネットワークアダプタ | VM Network | 
+
+OSインストールでは以下の通り設定しました。
+
+項目 | 値 | 備考
+--- | --- | ---
 ホスト名 | vnws01 | 
 ベース環境 | サーバー | GUI不要
 ソフトウェアの選択 | ネットワークサーバー<br>レガシーな UNIX 互換性<br>開発ツール |
@@ -37,7 +42,8 @@ Enforcing
 Disabled
 
 ```
-3. IPアドレスを設定します。
+3. IPアドレスを設定します。  
+以下は設定例です。
 ```
 [root@vnws01 ~]# nmcli con show
 NAME    UUID                                  TYPE      DEVICE
@@ -89,7 +95,8 @@ Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkMa
 [root@vnws01 ~] ls /var/named
 chroot  data  dynamic  named.ca  named.empty  named.localhost  named.loopback  slaves
 ```
-3. named.confの編集
+3. named.confの編集  
+以下は設定例です。
 ```
 [root@vnws01 ~]# cd /var/named/chroot/etc
 [root@vnws01 etc]# ls
