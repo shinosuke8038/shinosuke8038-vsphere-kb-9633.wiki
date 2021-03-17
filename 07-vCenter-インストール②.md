@@ -1,5 +1,5 @@
 # まえがき
-
+前回：[[「06 vCenter インストール」|06 vCenter インストール]]  
 # １．vCenterデプロイ準備
 vCenterのインストーラは[my vmware](https://my.vmware.com/web/vmware/downloads)からダウンロードします。  
 ※vCenterのバージョンについて7.0 U1を使用したかったのですが評価版は最新バージョンしか利用できないため7.0 U2を使用します。  
@@ -145,3 +145,4 @@ https://<vCenterのFQDN>/ui/
 
 
 # あとがき
+次回：[[「08 DHCPサーバ構築」|08 DHCPサーバ構築]]  
