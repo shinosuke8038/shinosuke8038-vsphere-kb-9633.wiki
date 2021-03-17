@@ -121,7 +121,8 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 
 3. 端末(terminal)を起動します。
 
-4. IPアドレスを設定します。
+4. IPアドレスを設定します。  
+以下は設定例です。
 ```
 ope01@vcli:~$ nmcli con show
 Name       UUID                                  TYPE      Device
@@ -171,7 +172,10 @@ nameserver     172.16.3.11
 domain         tachyon.local
 ```
 
-7. nsswitch.confの変更
+7. nsswitch.confの変更  
+以下の箇所を修正しました。  
+修正前：「hosts:            files mdns4_minimal [NOTFOUND=return] dns myhostname」  
+修正後：「hosts:            files dns mdns4_minimal [NOTFOUND=return] myhostname」  
 ```
 ope01@vcli:~$ sudo cp -p /etc/nsswitch.conf /etc/nsswitch.conf_org
 ope01@vcli:~$ sudo vi /etc/nsswitch.conf
