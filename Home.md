@@ -38,7 +38,7 @@ vcin01 | 1 | 4 GB | 16 GB
 項目 | 値 
 --- | --- 
 ネットワークアドレス | 192.168.0.0/24
-ドメイン（NW） | network.test
+ドメイン（DNS） | network.test
 ドメイン（SSO） | sso.test
 
 各サーバのIPアドレスは以下の通りです。  
