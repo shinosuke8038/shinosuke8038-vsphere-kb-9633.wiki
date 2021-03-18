@@ -12,7 +12,7 @@ vcsa01 | vCenter Server Appliance 7.0 U2 | ESXiの管理やAuto Deployに使用
 nwsv01 | Cent OS 8 Stream | DNS/DHCP/TFTPサーバ
 vcin01 | Ubuntu 18.04 | vCSAのインストーラを起動するクライアント
 
-イメージとしてはpesx01を物理サーバに構築し、その他をpesx01上にVMとして作成します。  
+イメージとしてはpesx01を物理サーバに構築し、その他をpesx01上にVMとして構築します。  
 
 <img src="https://user-images.githubusercontent.com/80091868/111578722-062a3280-87f8-11eb-9766-baa836a14bbf.png" width="60%">
 
