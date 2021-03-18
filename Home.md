@@ -12,15 +12,18 @@ vcsa01 | vCenter Server Appliance 7.0 U2 | ESXiの管理やAuto Deployに使用
 nwsv01 | Cent OS 8 Stream | DNS/DHCP/TFTPサーバ
 vcin01 | Ubuntu 18.04 | vCSAのインストーラを起動するクライアント
 
-<br><br>
 イメージとしてはpesx01を物理サーバに構築し、その他をpesx01上にVMとして作成します。  
 
-<img src="https://user-images.githubusercontent.com/80091868/111578722-062a3280-87f8-11eb-9766-baa836a14bbf.png" width="50%">
+<img src="https://user-images.githubusercontent.com/80091868/111578722-062a3280-87f8-11eb-9766-baa836a14bbf.png" width="60%">
+
+
+
+<br><br>
 
 
 
 # ２．ハードウェア スペック
-各サーバを本手順では以下のスペックで作成しています。   
+各サーバのスペックは以下の通りです。  
 
 ホスト名 | CPU数 | メモリサイズ | ディスクサイズ
 --- | ---: | ---: | ---:
@@ -30,6 +33,12 @@ cesx02 | 4 | 8 GB | 256 GB
 vcsa01 | 2 | 12 GB | 415 GB
 nwsv01 | 1 | 2 GB | 32 GB
 vcin01 | 1 | 4 GB | 16 GB
+
+
+
+<br><br>
+
+
 
 # ３．ネットワーク構成
 ネットワークアドレス・ドメインは以下の通りです。  
