@@ -31,7 +31,7 @@ pesx01 | 6 | 32 GB | 2.7 TB
 cesx01 | 4 | 8 GB | 256 GB
 cesx02 | 4 | 8 GB | 256 GB
 vcsa01 | 2 | 12 GB | 415 GB
-nwsv01 | 1 | 2 GB | 32 GB
+nwsv01 | 1 | 2 GB | 64 GB
 vcin01 | 1 | 4 GB | 16 GB
 
 
