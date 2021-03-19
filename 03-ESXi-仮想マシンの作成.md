@@ -1,11 +1,10 @@
 # まえがき
-本項は[[「02 ESXi VMware Host Client 接続設定」|02 ESXi VMware Host Client 接続設定]]の続きです。  
-仮想マシンを作成し、CentOS8をインストールするところまでやります。  
+前項：[[「02 ESXi VMware Host Client 接続設定」|02 ESXi VMware Host Client 接続設定]]  
+DNSサーバの器となる仮想マシンの作成を行います。  
 
 <br><br>
 
 # １．仮想マシンの作成
-VMware Host Clientより仮想マシンを作成します。  
 
 1. 「ナビゲータ」-「ホスト」をクリックします。  
 
@@ -48,3 +47,9 @@ VMware Host Clientより仮想マシンを作成します。
 
 <br><br>
 
+# あとがき  
+次は仮想マシンにCentOSをインストールします。 
+
+<br>
+
+次項：[[「04 CentOS8 インストール」|04 CentOS8 インストール]]
