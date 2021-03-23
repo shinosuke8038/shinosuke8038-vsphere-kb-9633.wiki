@@ -38,4 +38,4 @@ cockpit dhcp dhcpv6-client dns ssh tftp
 <br><br>
 
 # あとがき
-次項：[[「10 Auto Deploy 準備」|10 Auto Deploy 準備]]  
+次項：[[「10 リファレンスホストの作成」|10 リファレンスホストの作成]]  
