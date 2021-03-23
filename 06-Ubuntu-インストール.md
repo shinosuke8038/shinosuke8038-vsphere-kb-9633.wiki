@@ -237,4 +237,4 @@ ff02::2 ip6-allrouters
 <br><br>
 
 # あとがき
-次項：[[「07 vCenter インストール」|07 vCenter インストール]]  
+次項：[[「07 vCenter Server インストール」|07 vCenter Server インストール]]  
