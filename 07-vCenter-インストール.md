@@ -1,5 +1,5 @@
 # まえがき
-前回：[[「06 vCenter インストール」|06 vCenter インストール]]  
+前回：[[「06 Ubuntu インストール」|06 Ubuntu インストール]]  
 # １．vCenterデプロイ準備
 vCenterのインストーラは[my vmware](https://my.vmware.com/web/vmware/downloads)からダウンロードします。  
 ※vCenterのバージョンについて7.0 U1を使用したかったのですが評価版は最新バージョンしか利用できないため7.0 U2を使用します。  
