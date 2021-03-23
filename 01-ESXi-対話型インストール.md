@@ -20,8 +20,6 @@ ESXiのインストールと一言で言ってもインストール方法は複�
   
 本項では富士通のカスタムISOをダウンロードしました。  
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110273217-6dcdca00-800f-11eb-8b24-7fec91d51c4a.JPG" width="60%">
 
 <br><br>
@@ -39,8 +37,6 @@ ESXiのインストールと一言で言ってもインストール方法は複�
 5. ボリュームラベルを必要に応じて変更  
 6. 「スタート」ボタンをクリックし、イメージをUSBメモリに展開  
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/111718144-be111b80-889c-11eb-8a3c-ff249569587c.JPG" width="40%">  
 
 <br><br>
@@ -50,15 +46,12 @@ ESXiをインストールするための準備ができたのでいよいよイ�
 1. ブータブルUSBをサーバに差し込みUEFI・BIOSを起動します。
 2. ブータブルUSBを起動デバイスとして選択し起動します。
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110285553-be9ced00-8026-11eb-8911-bdeddc1f9103.JPG" width="70%">  
 
 <br><br>
 
 インストーラが起動したら指示に従ってインストールを進行します。  
 1. 「Welcome to the VMware ESXi 7.0.1 Installation」と表示されたら[Enter]キーを押下します。  
-<br>
 
 <img src="https://user-images.githubusercontent.com/80091868/110285554-bf358380-8026-11eb-9b08-546f1ec9700e.JPG" width="70%">  
 
@@ -66,15 +59,11 @@ ESXiをインストールするための準備ができたのでいよいよイ�
 
 2. 「End User License Agreement (EULA)」と表示されたら[F11]キーを押下します。  
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110285555-bf358380-8026-11eb-9594-89da2531b9a1.JPG" width="70%">  
 
 <br><br>
 
 3. 「Select a Disk to Install or Upgrade」と表示されたらインストール先のディスクを選択し、[Enter]キーを押下します。  
-
-<br>
 
 <img src="https://user-images.githubusercontent.com/80091868/110285536-bba1fc80-8026-11eb-841b-545effa54722.JPG" width="70%">  
 
@@ -82,15 +71,11 @@ ESXiをインストールするための準備ができたのでいよいよイ�
 
 4. 「Please select a keyboard layout」と表示されたら「Japanese」を選択し、[Enter]キーを押下します。    
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110285539-bcd32980-8026-11eb-9e14-5491e1acd42b.JPG" width="70%">  
 
 <br><br>
 
 5. 「Enter a root password」と表示されたら、rootパスワードを入力し、[Enter]キーを押下します。  
-
-<br>
 
 <img src="https://user-images.githubusercontent.com/80091868/110285540-bcd32980-8026-11eb-982a-1ea237443216.JPG" width="70%">  
 
@@ -98,39 +83,29 @@ ESXiをインストールするための準備ができたのでいよいよイ�
 
 6. 「Confirm　Install」と表示されたら、[F11]キーを押下します。  
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110285543-bd6bc000-8026-11eb-8f57-3b9b4d6b5ba3.JPG" width="70%">  
 
 <br><br>
 
 7. 「Installing ESXi 7.0.0」が表示されたら、インストールの進行度が100%になるのを待ちます。
 
-<br>
-
 <img src="https://user-images.githubusercontent.com/80091868/110285546-bd6bc000-8026-11eb-8830-a1370bd4604c.JPG" width="70%">  
 
 <br><br>
 
-9. 「Installation Complete」が表示されたら、ブータブルUSBをサーバから抜き[Enter]キーを押下します。
-
-<br>
+8. 「Installation Complete」が表示されたら、ブータブルUSBをサーバから抜き[Enter]キーを押下します。
 
 <img src="https://user-images.githubusercontent.com/80091868/110285548-be045680-8026-11eb-8de3-a6ffaa022b54.JPG" width="70%">  
 
 <br><br>
 
-10. ESXiが再起動するのを待ちます。
-
-<br>
+9. ESXiが再起動するのを待ちます。
 
 <img src="https://user-images.githubusercontent.com/80091868/110285551-be045680-8026-11eb-8aec-75825854fe02.JPG" width="70%">  
 
 <br><br>
 
-11. 以下画面が表示されたら起動完了です。
-
-<br>
+10. 以下画面が表示されたら起動完了です。
 
 <img src="https://user-images.githubusercontent.com/80091868/110285552-be9ced00-8026-11eb-9a98-f44ff675117e.JPG" width="70%">  
 
