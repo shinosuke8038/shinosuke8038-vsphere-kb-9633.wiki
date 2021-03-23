@@ -1,14 +1,14 @@
 # まえがき
 前項：[[「06 Ubuntu インストール」|06 Ubuntu インストール]]  
-Ubuntuの仮想マシンを使用してvCenter Serverのインストールを行います。
+Ubuntuの仮想マシンを使用してvCenter Server（以下「vCenter」と記載）のインストールを行います。
 
 <br><br>
 
-# １．vCenter Server インストール準備
+# １．vCenter インストール準備
 
-1. [my vmware](https://my.vmware.com/web/vmware/downloads)よりvCenter Serverのインストーラをダウンロードします。  
+1. [my vmware](https://my.vmware.com/web/vmware/downloads)よりvCenter のインストーラをダウンロードします。  
 
-2. vCenter Serverのインストーラをデータストアにアップロードします。
+2. vCenter のインストーラをデータストアにアップロードします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112092841-b5418200-8bdb-11eb-8ee1-c7b7c8223c01.png" width="80%">
 
@@ -36,7 +36,7 @@ ope01@vcli:~$ cd /media/ope01/VMware\ VCSA/vcsa-ui-installer/lin64
 ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 ```
 
-8. vcenterのインストーラが起動したことを確認します。
+8. vCenterのインストーラが起動したことを確認します。
 
 <img src="https://user-images.githubusercontent.com/80091868/112092845-b70b4580-8bdb-11eb-925a-898a987f6e4f.png" width="80%">
 
@@ -65,6 +65,13 @@ ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 
 4. vCenterのデプロイ先となるESXiの情報を入力し、「次へ」をクリックします。
 
+項目 | 値 
+--- | --- 
+ESXiホスト名 | 192.168.0.10
+HTTPSポート | 443
+ユーザー名 | root
+パスワード | rootユーザのパスワード
+
 <img src="https://user-images.githubusercontent.com/80091868/112093082-2da84300-8bdc-11eb-81e4-e34906e5d88d.png" width="80%">
 
 <br><br>
@@ -77,23 +84,43 @@ ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 
 6. vCenterの仮想マシン名とrootパスワードを設定し、「次へ」をクリックします。
 
+項目 | 値 
+--- | --- 
+仮想マシン名 | vm_vcsa01
+root パスワードの設定 | 任意のパスワード
+root パスワードの確認 | 同上
+
+
 <img src="https://user-images.githubusercontent.com/80091868/112093084-2e40d980-8bdc-11eb-9e7d-c47b7835dbdf.png" width="80%">
 
 <br><br>
 
-7. デプロイサイズを選択し、「次へ」をクリックします。
+7. デプロイサイズを変更せず、「次へ」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112093085-2ed97000-8bdc-11eb-896f-322495fc4a2a.png" width="80%">
 
 <br><br>
 
-8. vCenterの保存場所を選択し、「次へ」をクリックします。
+8. 「シン ディスク モードの有効化」にチェックを入れ、「次へ」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112093086-2ed97000-8bdc-11eb-9f82-fbe89bf470e5.png" width="80%">
 
 <br><br>
 
 9. vCenterのネットワークの設定をし、「次へ」をクリックします。
+
+項目 | 値 
+--- | --- 
+ネットワーク | VM Network
+IP バージョン | IPv4
+IP 割り当て | 固定
+FQDN | vcsa01.network.test
+IP アドレス | 192.168.0.21
+プリフィックス長 | 24
+デフォルトゲートウェイ| 192.168.0.22
+DNSサーバ | 192.168.0.22
+HTTPポート | 80
+HTTPSポート | 443
 
 <img src="https://user-images.githubusercontent.com/80091868/112093088-2f720680-8bdc-11eb-8d46-9dc9a5879203.png" width="80%">
 
@@ -131,6 +158,12 @@ ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 <br><br>
 
 15. SSO ドメインを設定し、「次へ」をクリックします。
+
+項目 | 値 
+--- | --- 
+ドメイン名 | sso.test
+パスワード | 任意のパスワード
+パスワードの確認 | 同上
 
 <img src="https://user-images.githubusercontent.com/80091868/112093102-313bca00-8bdc-11eb-9d80-8eadd3a7a515.png" width="80%">
 
