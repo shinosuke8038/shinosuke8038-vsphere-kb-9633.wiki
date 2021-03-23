@@ -7,9 +7,8 @@ Ubuntuの仮想マシンを使用してvCenter Serverのインストールを行
 # １．vCenter Server インストール準備
 
 1. [my vmware](https://my.vmware.com/web/vmware/downloads)よりvCenter Serverのインストーラをダウンロードします。  
-※vCenterのバージョンについて7.0 U1を使用したかったのですが評価版は最新バージョンしか利用できないため7.0 U2を使用します。  
 
-1. vCenterのインストーラをデータストアにアップロードします。
+1. vCenter Serverのインストーラをデータストアにアップロードします。
 
 2. vm-vcli01にvCenterのインストーラを接続します。
 
