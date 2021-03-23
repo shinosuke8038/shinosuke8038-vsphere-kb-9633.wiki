@@ -62,7 +62,7 @@ success
 [root@vnws01]# firewall-cmd --reload
 success
 
-### 許可サービスにdnsが追加されていることを確認
+### 許可サービスにdhcpが追加されていることを確認
 [root@vnws01]# firewall-cmd --permanent --list-services --zone=public
 cockpit dhcp dhcpv6-client dns ssh
 ```
