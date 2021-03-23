@@ -5,7 +5,7 @@ Welcome to the shinosuke8038-vsphere-kb-9633 wiki!
 
 ホスト名 | OS | 説明
 --- | --- | ---
-pesx01 | ESXi 7.0 U1 | 最初にサーバにインストールするESXi
+pesx01 | ESXi 7.0 U1 | 最初に物理サーバにインストールするESXi
 cesx01 | ESXi 7.0 U1| pesx01上にリファレンスホストとして作成するESXi
 cesx02 | ESXi 7.0 U1 | pesx01上にAuto Deployを用いて作成するESXi
 vcsa01 | vCenter Server Appliance 7.0 U2 | ESXiの管理やAuto Deployに使用
