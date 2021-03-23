@@ -1,39 +1,48 @@
 # まえがき
-前回：[[「05 DNSサーバ構築」|05 DNSサーバ構築]]  
-本項ではESXi上にUbuntuのクライアントマシンを作成し、vCenterのデプロイを実施したいと思います。  
+前項：[[「05 DNSサーバ構築」|05 DNSサーバ構築]]  
+vCenterのインストーラを起動するクライアントとしてVMにUbuntuをインストールします。
 
+<br><br>
 
-
-# １．ubuntu インストール準備
-ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vmware.com/jp/VMware-vSphere/7.0/com.vmware.vcenter.install.doc/GUID-BA4FA18C-1049-42AA-A5CD-DE863565251B.html)を確認した結果、サポートされている最新のバージョンとして18.04を使用します。  
+# １．ubuntu インストール準備  
+ubuntuはサポートされている最新のバージョンとして18.04を使用します。  
+> 参考：[vCenter Serverインストーラのシステム要件](https://docs.vmware.com/jp/VMware-vSphere/7.0/com.vmware.vcenter.install.doc/GUID-BA4FA18C-1049-42AA-A5CD-DE863565251B.html)
 
 <br>
 
-[富山大学のミラーサイト](http://cdimage-u-toyama.ubuntulinux.jp/releases/18.04.3/)より「ubuntu-ja-18.04.3-desktop-amd64.iso」をダウンロードします。
+1. [富山大学のミラーサイト](http://cdimage-u-toyama.ubuntulinux.jp/releases/18.04.3/)より「ubuntu-ja-18.04.3-desktop-amd64.iso」をダウンロードします。
 
 <br>
 
+2. ubuntuのisoファイルをデータストアにアップロードします。  
 
-1. 仮想マシンを以下の構成で作成します。
-<img src="https://user-images.githubusercontent.com/80091868/111242044-b43fac00-8641-11eb-9913-3da397b8740a.png" width="80%">
-<img src="https://user-images.githubusercontent.com/80091868/111242046-b570d900-8641-11eb-8fda-ee43ec451db4.png" width="80%">
-
-<br><br>
-
-
-
-2. ubuntuのisoファイルをデータストアにアップロードします。
-<img src="https://user-images.githubusercontent.com/80091868/111243388-5bbdde00-8644-11eb-8f28-629629e68133.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112077537-1196a880-8bc0-11eb-8056-400d90a16930.png" width="80%">
 
 <br><br>
 
-3. 仮想マシンにubuntuのisoファイルを接続します。
-<img src="https://user-images.githubusercontent.com/80091868/111244090-95dbaf80-8645-11eb-80ed-57fbcf4c46ad.png" width="80%">
+3. 仮想マシンを以下の構成で作成します。  
+下線が引かれている箇所がデフォルト値から変更した箇所です。  
+
+<img src="https://user-images.githubusercontent.com/80091868/112076779-69341480-8bbe-11eb-9c58-321720e545a6.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112076195-5240f280-8bbd-11eb-82a1-e348b2e8364d.png" width="80%">
 
 <br><br>
 
-4. 仮想マシンをパワーオンします。
-<img src="https://user-images.githubusercontent.com/80091868/111244092-970cdc80-8645-11eb-9bd5-a712a9d12216.png" width="80%">
+4. vm_vcin01にubuntuのisoファイルをマウントします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112078121-2b84bb00-8bc1-11eb-8ecd-a2a053fb32f8.png" width="80%">
+
+<br><br>
+
+3. vm_vcin01をパワーオンします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112078312-89190780-8bc1-11eb-85d0-d1e5abfb0e5c.png" width="80%">
+
+<br><br>
+
+4. vm_vcin01のコンソールを開きます。  
+
+<img src="https://user-images.githubusercontent.com/80091868/112078473-d5fcde00-8bc1-11eb-9fb3-17f455678017.png" width="80%">
 
 <br><br>
 
@@ -44,7 +53,7 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 
 <br><br>
 
-2. キーボードレイアウトを設定し、「続ける」をクリックします。
+2. キーボードレイアウトを日本語に設定し、「続ける」をクリックします。
 <img src="https://user-images.githubusercontent.com/80091868/111245723-6ed2ad00-8648-11eb-9a8b-229d9a47aa1a.png" width="80%">
 
 <br><br>
@@ -69,8 +78,17 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 
 <br><br>
 
-7. ユーザー情報を入力し、「続ける」をクリックします。
-<img src="https://user-images.githubusercontent.com/80091868/111245730-7003da00-8648-11eb-9fd8-226dd7c5d51f.png" width="80%">
+7. 「あなたの情報を入力してください」と表示されたら以下内容を入力し、「続ける」をクリックします。  
+
+項目 | 値 
+--- | --- 
+あなたの名前 | 空白
+コンピュータの名前 | vcin01
+ユーザー名の入力 | ope01
+パスワードの入力 | 任意のパスワード
+パスワードの確認 | 同上
+
+<img src="https://user-images.githubusercontent.com/80091868/112079761-13626b00-8bc4-11eb-9cb4-93d0d5533ca0.png" width="80%">
 
 <br><br>
 
@@ -84,14 +102,14 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 
 <br><br>
 
-10. 「Please remove the installation medium, then reboot.」と表示されたら、ubuntuのisoファイルを外すよう設定を変更します。
-<img src="https://user-images.githubusercontent.com/80091868/111246849-5a8faf80-864a-11eb-9645-a497f854dcdb.png" width="80%">
-<img src="https://user-images.githubusercontent.com/80091868/111246855-5c597300-864a-11eb-8b7c-804ac20bf1ea.png" width="80%">
+10. 「Please remove the installation medium, then reboot.」と表示されたら、ubuntuのisoファイルをマウントしないように設定を変更します。
+<img src="https://user-images.githubusercontent.com/80091868/112080462-6557c080-8bc5-11eb-9183-4c544fa94df9.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112080464-65f05700-8bc5-11eb-9a12-755e1c21fe9c.png" width="80%">
 
 <br><br>
 
 11.　仮想マシンをパワーオフします。
-<img src="https://user-images.githubusercontent.com/80091868/111246854-5c597300-864a-11eb-96e0-704c186f8fad.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112080699-c7182a80-8bc5-11eb-963c-a02d15dfbb9d.png" width="80%">
 
 <br><br>
 
@@ -101,7 +119,7 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 <br><br>
 
 13. 仮想マシンをパワーオンします。
-<img src="https://user-images.githubusercontent.com/80091868/111246851-5b284600-864a-11eb-9355-7d005dc01188.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112080701-c8495780-8bc5-11eb-85db-dcfbd60a00e7.png" width="80%">
 
 <br><br>
 
@@ -109,7 +127,6 @@ ubuntuは[vCenter Serverインストーラのシステム要件](https://docs.vm
 <img src="https://user-images.githubusercontent.com/80091868/111247097-c83bdb80-864a-11eb-80e8-d0522963a946.png" width="80%">
 
 <br><br>
-
 
 
 # ３．ubuntu OS 設定
