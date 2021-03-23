@@ -53,7 +53,23 @@ host cesx02 {
 
 <br><br>
 
-# ３．サービスの起動・自動起動の有効化
+# ３．Firewall設定
+
+```
+### dhcpサービスを許可
+[root@vnws01]# firewall-cmd --permanent --add-service=dhcp --zone=public
+success
+[root@vnws01]# firewall-cmd --reload
+success
+
+### 許可サービスにdnsが追加されていることを確認
+[root@vnws01]# firewall-cmd --permanent --list-services --zone=public
+cockpit dhcp dhcpv6-client dns ssh
+```
+
+<br><br>
+
+# ４．サービスの起動・自動起動の有効化
 
 ```
 [root@vnws01 ~]# systemctl enable --now dhcpd
