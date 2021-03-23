@@ -8,23 +8,28 @@ VMware Host Client」へアクセスができるようにネットワーク周�
 ESXi自身が通信に使用するNICを設定します。  
 
 1. コンソール画面で[F2]キーを押下し、ユーザ・パスワードを入力します。
-<img src="https://user-images.githubusercontent.com/80091868/110296022-2ce8ac00-8035-11eb-9715-baef036927f7.JPG" width="60%">
+
+<img src="https://user-images.githubusercontent.com/80091868/112110137-d3b47700-8bf5-11eb-999c-cb5450ca7494.png" width="60%">
 
 <br><br>
 
 2. 「Configure Management Network」にカーソルを合わせ、[Enter]キーを押下します。
 
+<img src="https://user-images.githubusercontent.com/80091868/112110138-d44d0d80-8bf5-11eb-9f7c-f1e51171a036.png" width="60%">
+
 <br><br>
 
 3. 「Network Adapters」にカーソルを合わせ、[Enter]キーを押下します。
-<img src="https://user-images.githubusercontent.com/80091868/110296030-2e19d900-8035-11eb-8ba2-675646a3bb3b.JPG" width="60%">
+
+<img src="https://user-images.githubusercontent.com/80091868/112110139-d44d0d80-8bf5-11eb-8801-2e55c837d9b7.png" width="60%">
 
 <br><br>
 
 4. 使用するNICを選択します。  
 MACアドレスを確認し、使用するNICに誤りがないことを確認します。  
 NICの「Status」が「Connected」であることを確認します。  
-<img src="https://user-images.githubusercontent.com/80091868/110296032-2e19d900-8035-11eb-8e8f-aa3497259c31.JPG" width="60%">
+
+<img src="https://user-images.githubusercontent.com/80091868/112110141-d4e5a400-8bf5-11eb-8613-d59954a18451.png" width="60%">
 
 <br><br>
 
@@ -37,36 +42,60 @@ ESXiのIPアドレスを設定します。
 本項ではESXiに固定IPを割り当てます。
 
 1. 「IPv4 Configuration」にカーソルを合わせ、[Enter]キーを押下します。  
-<img src="https://user-images.githubusercontent.com/80091868/110297531-f2800e80-8036-11eb-81ac-3ee4760d6406.JPG" width="60%">
+
+<img src="https://user-images.githubusercontent.com/80091868/112110143-d4e5a400-8bf5-11eb-9070-76b3b47cb6a0.png" width="60%">
 
 <br><br>
 
 2. 「Set static IPv4 address and network configuration」にカーソルを合わせ、[Space]キーを押下します。  
-<img src="https://user-images.githubusercontent.com/80091868/110297524-f0b64b00-8036-11eb-8eea-248c1425bfe6.JPG" width="60%">
+「IPv4 Address」「Subnet Mask」を設定し、[Enter]キーを押下します。  
+
+項目 | 値 
+--- | --- 
+IPv4 Address | 192.168.0.10
+Subnet Mask | 255.255.255.0
+
+<img src="https://user-images.githubusercontent.com/80091868/112110123-d1521d00-8bf5-11eb-8073-782f0abcb395.png" width="60%">
 
 <br><br>
 
-3. 「IPv4 Address」「Subnet Mask」を設定し、[Enter]キーを押下します。
+3. 「DNS configuration」にカーソルを合わせ、[Enter]キーを押下します。  
 
+<img src="https://user-images.githubusercontent.com/80091868/112110128-d2834a00-8bf5-11eb-8776-b8e8abbee2bf.png" width="60%">
 
 <br><br>
 
-4. 「DNS configuration」にカーソルを合わせ、[Enter]キーを押下します。  
-5. 「Use the following DNS server addresses and hostname」にカーソルを合わせ、[Space]キーを押下します。  
-6. 「Primary DNS server」「hostname」を設定し、[Enter]キーを押下します。
+4. 「Use the following DNS server addresses and hostname」にカーソルを合わせ、[Space]キーを押下します。  
+「Primary DNS server」「hostname」を設定し、[Enter]キーを押下します。
 
-7. 「Custom DNS Suffixes」にカーソルを合わせ、[Enter]キーを押下します。  
-8. 「Suffixes」を設定し、[Enter]キーを押下します。
+項目 | 値 
+--- | --- 
+Primary DNS server | 192.168.0.22
+hostname | pesx01
 
+<img src="https://user-images.githubusercontent.com/80091868/112110131-d31be080-8bf5-11eb-85d1-901b6cf9107b.png" width="60%">
 
+<br><br>
 
+5. 「Custom DNS Suffixes」にカーソルを合わせ、[Enter]キーを押下します。  
 
+<img src="https://user-images.githubusercontent.com/80091868/112110132-d31be080-8bf5-11eb-9c56-eaaa3cf88e09.png" width="60%">
 
+<br><br>
 
+6. 「Suffixes」を設定し、[Enter]キーを押下します。
 
+項目 | 値 
+--- | --- 
+Suffixes | network.test
 
-9. [ Esc ]キーを押下すると「Configure Management Network: Confirm」と表示されるため[ y ]キーを押下  
-<img src="https://user-images.githubusercontent.com/80091868/110297530-f1e77800-8036-11eb-9077-6c30a803f48b.JPG" width="60%">
+<img src="https://user-images.githubusercontent.com/80091868/112110133-d3b47700-8bf5-11eb-8d33-3a105813cdac.png" width="60%">
+
+<br><br>
+
+7. [ Esc ]キーを押下すると「Configure Management Network: Confirm」と表示されるため[ y ]キーを押下  
+
+<img src="https://user-images.githubusercontent.com/80091868/112110135-d3b47700-8bf5-11eb-9351-913333c9de42.png" width="60%">
 
 <br><br>
 
@@ -96,25 +125,21 @@ ESXiのIPアドレスを設定します。
 ```
 https://<ESXiのIP>/ui/
 ```
-<br><br>
 
 2. 「警告：潜在的なセキュリティリスクあり」と表示された場合は、「詳細情報」をクリック  
-<img src="https://user-images.githubusercontent.com/80091868/110298679-36274800-8038-11eb-9fe7-6e51b2b71181.JPG" width="60%">
+「危険性を承知で続行」をクリック  
 
-<br><br>
-
-3. 「危険性を承知で続行」をクリック  
-<img src="https://user-images.githubusercontent.com/80091868/110298686-37587500-8038-11eb-9dd0-adbd3a04294a.JPG" width="60%">
+<img src="https://user-images.githubusercontent.com/80091868/112109852-6d2f5900-8bf5-11eb-8838-f32582757c75.png" width="60%">
 
 <br><br>
 
 4. ユーザ・パスワードを入力しログインします。  
-<img src="https://user-images.githubusercontent.com/80091868/110298688-37587500-8038-11eb-8491-cb859212bfca.JPG" width="60%">
+<img src="https://user-images.githubusercontent.com/80091868/112109856-6e608600-8bf5-11eb-9663-54bfd03ec202.png" width="60%">
 
 <br><br>
 
-5. 初回ログイン時にCEIPへの参加を促すポップアップが表示されるのでチェックを外し、「OK」をクリックします。  
-<img src="https://user-images.githubusercontent.com/80091868/110298691-37f10b80-8038-11eb-9e45-5431ab682bb2.JPG" width="60%">
+3. 初回ログイン時にCEIPへの参加を促すポップアップが表示されるのでチェックを外し、「OK」をクリックします。  
+<img src="https://user-images.githubusercontent.com/80091868/112109857-6ef91c80-8bf5-11eb-827f-3257a912a4d9.png" width="60%">
 
 <br><br>
 
