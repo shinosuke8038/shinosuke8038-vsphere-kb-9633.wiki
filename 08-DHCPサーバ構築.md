@@ -1,34 +1,57 @@
 # まえがき
-前回：[[「07 vCenter インストール」|07 vCenter インストール]] 
+前項：[[「07 vCenter Server インストール」|07 vCenter Server インストール]] 
+nwsv01にDHCPサーバ機能を実装します。  
+nwsv01にrootユーザでログインして以下手順を実施します。  
 
+<br><br>
 
 # １．パッケージのインストール
 以下コマンドを実行し、dhcp-serverをインストールします。  
 ```
-[root@vnws01 ~]# dnf -y install dhcp-server
+[root@vnws01 ~]# dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install dhcp-server
 ```
 
-# ２．dhcpd.confの修正
-dhcpd.confの内容は以下の通りです。
+<br><br>
+
+# ２．dhcpd.confの修正 
+※cesx02のMACアドレスは未決であるため暫定の値を入れています。
+
+```
+[root@vnws01 ~]# vi /etc/dhcp/dhcpd.conf
+```
+
 >/etc/dhcp/dhcpd.conf
 ```
-#
-# DHCP Server Configuration file.
-#   see /usr/share/doc/dhcp-server/dhcpd.conf.example
-#   see dhcpd.conf(5) man page
-#
-
-option domain-name "tachyon.local";
-option domain-name-servers vnws01.tachyon.local;
+option domain-name "network.test";
+option domain-name-servers nwsv01.network.test;
 default-lease-time 28800;
 max-lease-time 86400;
 
-authoritative;
+subnet 192.168.0.0 netmask 255.255.255.0 {
+   authoritative;
+}
 
-subnet 172.16.3.0 netmask 255.255.255.0 {
+allow booting;
+allow bootp;
+option client-system-arch code 93 = unsigned integer 16;
 
+class "pxeclients" {
+   match if substring(option vendor-class-identifier, 0, 9) = "PXEClient";
+   next-server 192.168.0.11;
+   if option client-system-arch = 00:07 or option client-system-arch = 00:09 {
+      filename = "snponly64.efi.vmw-hardwired";
+   } else {
+      filename = "undionly.kpxe.vmw-hardwired";
+   }
+}
+
+host cesx02 {
+   hardware ethernet 00:00:5e:00:53:00;
+   fixed-address 192.168.0.12;
 }
 ```
+
+<br><br>
 
 # ３．サービスの起動・自動起動の有効化
 
@@ -36,7 +59,7 @@ subnet 172.16.3.0 netmask 255.255.255.0 {
 [root@vnws01 ~]# systemctl enable --now dhcpd
 ```
 
+<br><br>
+
 # あとがき
-前回：[[「08 DHCPサーバ構築」|08 DHCPサーバ構築]]  
-今回はサービスを起動するためだけの最低限の設定を実施しただけです。  
-後ほどAuto Deployを実行するために追加設定を行います。  
+次項：[[「09 TFTPサーバ構築」|09 TFTPサーバ構築]]  
