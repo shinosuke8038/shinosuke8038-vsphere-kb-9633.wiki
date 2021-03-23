@@ -219,7 +219,7 @@ ope01@vcli:~$ ip a
 3. hostsを設定します。
 
 ```
-### hostsファイルに「192.168.0.21   vcsa01.network.test」を追記
+### hostsファイルに「192.168.0.21    vcsa01.network.test」を追記
 ope01@vcli:~$ sudo vi /etc/hosts
 ope01@vcli:~$ cat /etc/hosts
 127.0.0.1       localhost
