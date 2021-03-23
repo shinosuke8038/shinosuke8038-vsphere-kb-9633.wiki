@@ -129,33 +129,78 @@ ubuntuはサポートされている最新のバージョンとして18.04を使
 <br><br>
 
 
-# ３．ubuntu OS 設定
+# ３．ubuntu OS 解像度設定
 
-1. ope001ユーザでログインします。
+1. ope01ユーザでログインします。
 
-2. 解像度設定を「1280 x 1024」に変更します  
-「アクティビティ > 設定 > デバイス > ディスプレイ > 解像度」から設定を変更できます。
+2. 設定を開きます。
 
-3. 端末(terminal)を起動します。
+<img src="https://user-images.githubusercontent.com/80091868/112082301-76560100-8bc8-11eb-9789-aee1a63e6fd5.png" width="80%">
 
-4. IPアドレスを設定します。  
-以下は設定例です。
+<br><br>
+
+3. 「デバイス」を選択します。
+
+<img src="https://user-images.githubusercontent.com/80091868/112082037-ff206d00-8bc7-11eb-936b-dbb00f3415a9.png" width="80%">
+
+<br><br>
+
+4. 「解像度」を選択します。
+
+<img src="https://user-images.githubusercontent.com/80091868/112082038-ffb90380-8bc7-11eb-878d-e0ac39ff2bed.png" width="80%">
+
+<br><br>
+
+5. 「1280 x 960(4:3)」を選択します。
+
+<img src="https://user-images.githubusercontent.com/80091868/112082043-00519a00-8bc8-11eb-98ea-f35fdc5d3264.png" width="80%">
+
+<br><br>
+
+6. 「適用」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112082045-00ea3080-8bc8-11eb-9cf7-cdc94766baa5.png" width="80%">
+
+<br><br>
+
+7. 「このディスプレイ設定を保存しますか？」と表示されたら「変更を保存」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112082047-0182c700-8bc8-11eb-9f74-aa18d267528f.png" width="80%">
+
+<br><br>
+
+# ４．ubuntu OS ネットワーク設定
+
+1. [Ctrl]＋[Alt]＋[T]キーを押下し、端末(terminal)を起動します。
+
+2. IPアドレスを設定します。  
 ```
+### コネクションの削除
+
 ope01@vcli:~$ nmcli con show
 Name       UUID                                  TYPE      Device
-有線接続 1  47abb2c6-8fa8-3177-b712-af1a2ca5042f  ethernet  --
-ope01@vcli:~$ nmcli d
-DEVICE  TYPE      STATE    CONNECTION
-ens160  ethernet  切断済み  --
-lo      loopback  管理無し  --
+有線接続 1  XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX  ethernet  ens160
+
 ope01@vcli:~$ nmcli con delete "有線接続 1"
-接続 '有線接続 1' (47abb2c6-8fa8-3177-b712-af1a2ca5042f) が正常に削除されました。
+接続 '有線接続 1' (XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX) が正常に削除されました。
+
+### コネクションの作成
+
 ope01@vcli:~$ nmcli con add type ethernet con-name ens160 ifname ens160
-接続 'ens160' (7bf72aed-8eae-47fe-add8-6b74fb113fb9) が正常に追加されました。
-ope01@vcli:~$ nmcli con mod ens160 ipv4.method manual ipv4.address 172.16.3.15/24
+接続 'ens160' (XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX) が正常に追加されました。
+
+### コネクションの設定
+
+ope01@vcli:~$ nmcli con mod ens160 ipv4.method manual ipv4.address 192.168.0.23/24
 ope01@vcli:~$ nmcli con mod ens160 autoconnect yes
+
+### コネクションをアクティブ化
+
 ope01@vcli:~$ nmcli con up ens160
-接続が正常にアクティベートされました (D-Bus アクティブパス: /org/freedesktop/NetworkManager/ActiveConnection/22
+接続が正常にアクティベートされました (D-Bus アクティブパス: /org/freedesktop/NetworkManager/ActiveConnection/XX
+
+### IPアドレスが設定されていることを確認
+
 ope01@vcli:~$ ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -164,56 +209,32 @@ ope01@vcli:~$ ip a
     inet6 ::1/128 scope host
        valid_lft forever preferred_lft forever
 2: ens160: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
-    link/ether 00:0c:29:2d:fd:c2 brd ff:ff:ff:ff:ff:ff
-    inet 172.16.3.15/24 brd 172.16.3.255 scope global noprefixroute ens160
+    link/ether XX:XX:XX:XX:XX:XX brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.23/24 brd 192.168.0.255 scope global noprefixroute ens160
        valid_lft forever preferred_lft forever
-    inet6 fe80::46f:4ed8:2c8d:f0cd/64 scope link noprefixroute
+    inet6 fe80::XXXX:XXXX:XXXX:XXXX/64 scope link noprefixroute
        valid_lft forever preferred_lft forever
 ```
 
-5. NetworkManager 設定で DNS 処理を無効にする
-```
-ope01@vcli:~$ sudo vi /etc/NetworkManager/conf.d/90-dns-none.conf
-ope01@vcli:~$ sudo systemctl reload NetworkManager
-ope01@vcli:~$ sudo cat /etc/NetworkManager/conf.d/90-dns-none.conf
-[main]
-dns=none
-```
+3. hostsを設定します。
 
-6. 名前解決に使用するDNSサーバを指定
 ```
-ope01@vcli:~$ sudo vi /etc/resolv.conf
-ope01@vcli:~$ sudo systemctl reload NetworkManager
-ope01@vcli:~$ sudo cat /etc/resolv.conf
-nameserver     172.16.3.11
-domain         tachyon.local
-```
+### hostsファイルに「192.168.0.21   vcsa01.network.test」を追記
+ope01@vcli:~$ sudo vi /etc/hosts
+ope01@vcli:~$ cat /etc/hosts
+127.0.0.1       localhost
+127.0.1.1       vcin01
+192.168.0.21    vcsa01.network.test
 
-7. nsswitch.confの変更  
-以下の箇所を修正しました。  
-修正前：「hosts:            files mdns4_minimal [NOTFOUND=return] dns myhostname」  
-修正後：「hosts:            files dns mdns4_minimal [NOTFOUND=return] myhostname」  
-```
-ope01@vcli:~$ sudo cp -p /etc/nsswitch.conf /etc/nsswitch.conf_org
-ope01@vcli:~$ sudo vi /etc/nsswitch.conf
-ope01@vcli:~$ sudo cat /etc/nsswitch.conf
-passwd:           compat systemd
-group:            compat systemd
-shadow:           compat
-gshadow:          files
-
-hosts:            files dns mdns4_minimal [NOTFOUND=return] myhostname
-networks:         files
-
-protocols:        db files
-services:         db files
-ethers:           db files
-rpc:              db files
-
-netgroup:         nis
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
 ```
  
 <br><br>
 
 # あとがき
-次項：[[「07 vCenter インストール②」|07 vCenter インストール②]]  
+次項：[[「07 vCenter インストール」|07 vCenter インストール]]  
