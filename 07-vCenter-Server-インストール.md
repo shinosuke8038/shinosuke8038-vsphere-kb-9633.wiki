@@ -172,8 +172,16 @@ ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 https://<vCenterのFQDN>/ui/
 ```
 
+<img src="https://user-images.githubusercontent.com/80091868/112093114-339e2400-8bdc-11eb-91bc-c90e4ab50826.png" width="80%">
+
+<br><br>
+
 22. vcin01の電源をオフにします。
 
+<img src="https://user-images.githubusercontent.com/80091868/112093115-339e2400-8bdc-11eb-882d-398550322fe2.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112093116-3436ba80-8bdc-11eb-8376-452d834dcc44.png" width="80%">
+
+<br><br>
 
 # あとがき
 次回：[[「08 DHCPサーバ構築」|08 DHCPサーバ構築]]  
