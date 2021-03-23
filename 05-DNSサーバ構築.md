@@ -190,7 +190,7 @@ $TTL 3600
 
                  IN      NS     nwsv01.test.network.
 pesx01           IN      A      192.168.0.10
-cesx02           IN      A      192.168.0.11
+cesx01           IN      A      192.168.0.11
 cesx02           IN      A      192.168.0.12
 
 vcsa01           IN      A      192.168.0.21
