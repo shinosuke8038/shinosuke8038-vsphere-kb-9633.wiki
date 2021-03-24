@@ -37,7 +37,7 @@ option client-system-arch code 93 = unsigned integer 16;
 
 class "pxeclients" {
    match if substring(option vendor-class-identifier, 0, 9) = "PXEClient";
-   next-server 192.168.0.11;
+   next-server 192.168.0.22;
    if option client-system-arch = 00:07 or option client-system-arch = 00:09 {
       filename = "snponly64.efi.vmw-hardwired";
    } else {
