@@ -1,49 +1,32 @@
 # まえがき
 前項：[[「11 Auto Deploy 準備」|11 Auto Deploy 準備]]
+仮想マシンを作成し、Auto DeployでESXiをインストールします。
 
 <br><br>
 
-# １．仮想マシンの作成
+# １．DHCP設定の修正
 
 1. リファレンスホストと同じ構成で仮想マシンを作成します。  
 ※仮想マシン名のみ異なるので注意  
 
+2. 仮想マシンをパワーオンします。
 
-# ４．DHCP固定IP割り当て設定
-1. 仮想マシンをパワーオンします。
+3. 仮想マシンのMACアドレスを確認します。  
 
-2. 仮想マシンのMACアドレスを確認します。  
-00:50:56:a5:ba:cc
+4. vnws01にSSHログインします。
 
-3. vnws01にSSHログインします。
-
-4. /etc/dhcp/dhcpd.confに以下内容を追記します。
+5. 以下コマンドを実行し、dhcpd.confを修正します。
 ```
-host vesx02 {
-   hardware ethernet XX:XX:XX:XX:XX:XX;
-   fixed-address XXX.XXX.XXX.XXX;
-}
-```
+### MACアドレスを正式な値に修正
+vi /etc/dhcp/dhcpd.conf
 
-5. dhcpサービスを再起動します。
-```
+### dhcpdサービスの再起動
 systemctl restart dhcpd
 ```
 
-# ４．５ホストプロファイルの抽出
-1. リファレンスホストの設定値を変更します。  
-VMkernel.Boot.autoPartitionをtrueにします。
+<br><br>
 
-2. ホストプロファイルを抽出します。
-
-3. ホストプロファイルを適宜修正します。
- rootのパスワード設定を「固定パスワード設定」に変更します。  
- システムイメージキャッシュ設定をホスト上でステートフル　インストールを有効化に設定
-　選択したディスクですべてのVMFSボリュームを上書きにチェックを入れる
-
-
-
-# ５．デプロイルールの作成
+# ３．デプロイルールの作成
 1. 「メニュー」-「Auto Deploy」を開きます。
 
 2. 「デプロイルール」をクリックします。
@@ -68,7 +51,7 @@ VMkernel.Boot.autoPartitionをtrueにします。
 
 10. ルールを有効化し、「OK」をクリックします。
 
-# ６．Auto Deployの実行
+# ４．Auto Deployの実行
 1. vm-vesx02の設定を開き、「セキュアブート」を無効化します。
 
 2. vm-vesx02のコンソールを開き、「EFI Network」を選択します。
@@ -76,8 +59,6 @@ VMkernel.Boot.autoPartitionをtrueにします。
 3. ESXiがPXEブートされます。
 
 4. vCenterにPXEブートされたESXiが登録されます。
-
-# ７．ホストのカスタマイズ
 
 1. esxiを右クリックし、「ホストプロファイル」-「ホストのカスタマイズの編集」をクリックします。
 
