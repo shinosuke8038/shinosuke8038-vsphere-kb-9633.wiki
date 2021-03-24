@@ -1,5 +1,5 @@
 # まえがき
-前回：[[「08 DHCPサーバ構築」|08 DHCPサーバ構築]]
+前項：[[「10 リファレンスホストの作成」|10 リファレンスホストの作成]]
 
 # １．Auto Deploy と ImageBuilder の起動
 1. VAMIへログインします。
@@ -45,8 +45,7 @@ https://<vCenterのFQDN>:5480
 
 
 # ２．TFTP サーバへの資材の配置
-1. vSphere Clientへログインします。  
-※すでにログイン済みの場合は一度ログアウトし、再度ログインを実施してください。  
+1. vSphere Clientへログインします。   
 ```
 https://<vCenterのFQDN>/ui
 ```
@@ -143,4 +142,4 @@ snponly64.efi.vmw-hardwired  undionly.kpxe                            undionly.k
 
 
 # あとがき
-次回：[[「07 vCenter インストール②」|07 vCenter インストール②]] 
+次項：[[「12 Auto Deploy 実行」|12 Auto Deploy 実行]] 
