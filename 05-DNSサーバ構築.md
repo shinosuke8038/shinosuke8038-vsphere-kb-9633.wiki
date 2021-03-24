@@ -61,7 +61,17 @@ Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkMa
 
 # ２．dnfリポジトリ設定
 1. vm_nwsv01の「設定の編集」を開きます。
+
+<img src="https://user-images.githubusercontent.com/80091868/112271908-db8c1e00-8cbe-11eb-9b9d-2c9e2d88a291.png" width="80%">
+
+<br><br>
+
 2. 「CD/DVD ドライブ」の「接続」にチェックを入れ「保存」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112271917-dcbd4b00-8cbe-11eb-8a45-e32454f6e48e.png" width="80%">
+
+<br><br>
+
 3. コンソールで以下コマンドを実行します。
 ```
 ### ISOファイルのマウント先のディレクトリを作成
@@ -104,15 +114,14 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 ```
 2. named.confの編集  
 ```
+### named.confをコピー
 [root@vnws01]# cd /etc
 [root@vnws01]# cp -p named.conf named.conf_`date +%Y%m%d`
-[root@vnws01]# vi /etc/named.conf
-
-[root@vnws01]# ls
-crypto-policies  localtime  named  named.conf  named.rfc1912.zones  named.root.key  pki  protocols  services
 [root@vnws01]# ls
 crypto-policies  named       named.conf_20210312  named.root.key  protocols
 localtime        named.conf  named.rfc1912.zones  pki             services
+
+### named.confを編集
 [root@vnws01]# vi named.conf
 ```
 > named.conf
@@ -200,7 +209,7 @@ vcin01           IN      A      192.168.0.23
 
 5. 逆引きゾーンファイルの作成
 ```
-[root@vnws01] cd /var/named/chroot/var/named
+[root@vnws01] cd /var/named
 [root@vnws01] vi 0.168.192.in-addr.arpa.rev
 ```
 > 0.168.192.in-addr.arpa.rev
