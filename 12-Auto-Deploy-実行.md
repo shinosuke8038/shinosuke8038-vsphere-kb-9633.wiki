@@ -6,19 +6,36 @@
 
 # １．DHCP設定の修正
 
-1. リファレンスホストと同じ構成で仮想マシンを作成します。  
-※仮想マシン名のみ異なるので注意  
+1. VMware Host Clientへログインします。
 
-2. 仮想マシンをパワーオンします。
+2. 「vm_cesx01」と同じ構成で仮想マシンを作成します。  
+※仮想マシン名は「vm_cesx02」で作成してください。  
 
-3. 仮想マシンのMACアドレスを確認します。  
+3. 「vm_cesx02」をパワーオンし、すぐにパワーオフします。
 
-4. vnws01にSSHログインします。
+4. 「vm_cesx02」の設定画面を開き、MACアドレスを確認します。
 
-5. 以下コマンドを実行し、dhcpd.confを修正します。
+<img src="https://user-images.githubusercontent.com/80091868/112266271-1f7b2500-8cb7-11eb-9192-7845d7772b9a.png" width="80%">
+
+<br><br>
+
+5. 「UEFI セキュア ブートの有効化」を無効化します。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266275-20ac5200-8cb7-11eb-9585-f47e9a1cb389.png" width="80%">
+
+<br><br>
+
+6. vnws01にログインします。
+
+7. 以下コマンドを実行します。
 ```
-### MACアドレスを正式な値に修正
+### cesx02のMACアドレスを先ほど確認した値に修正
 vi /etc/dhcp/dhcpd.conf
+
+host cesx02 {
+   hardware ethernet 00:00:5e:00:53:00;　<-- ここを修正
+   fixed-address 192.168.0.12;
+}
 
 ### dhcpdサービスの再起動
 systemctl restart dhcpd
@@ -27,58 +44,126 @@ systemctl restart dhcpd
 <br><br>
 
 # ３．デプロイルールの作成
-1. 「メニュー」-「Auto Deploy」を開きます。
 
-2. 「デプロイルール」をクリックします。
+1. vSphere Clientへログインします。
 
-3. 「新しいデプロイ ルール」をクリックします。
+2. 「メニュー」-「Auto Deploy」を開きます。
 
-4. 名前とルールを入力し、「次へ」をクリックします。  
-リファレンスホストのみルールが適用されるようにMACアドレスで指定します。
+<img src="https://user-images.githubusercontent.com/80091868/112266276-20ac5200-8cb7-11eb-8efd-a51d0d97e373.png" width="80%">
 
-5. 構成に「ホストの場所」と「イメージ プロファイル」「ホストプロファイル」を選択し、「次へ」をクリックします。
+<br><br>
 
-6. ホストの登録場所を選択し、「次へ」をクリックします。
+3. 「デプロイルール」をクリックします。
 
-7. 使用するイメージプロファイルを選択し、「次へ」をクリックします。
+<img src="https://user-images.githubusercontent.com/80091868/112266278-2144e880-8cb7-11eb-9667-8448471daea7.png" width="80%">
 
-7. 使用するホストプロファイルを選択し、「次へ」をクリックします。
+<br><br>
 
-8. 設定を確認し、「完了」をクリックします。
+4. 「新しいデプロイ ルール」をクリックします。
 
-9. 作成したデプロイルールが表示されます。
+<img src="https://user-images.githubusercontent.com/80091868/112266279-2144e880-8cb7-11eb-99e5-2ab061c2adaa.png" width="80%">
+
+<br><br>
+
+5. 名前とルールを入力し、「次へ」をクリックします。  
+
+<img src="https://user-images.githubusercontent.com/80091868/112266280-21dd7f00-8cb7-11eb-91cd-87fda7e7ebbe.png" width="80%">
+
+<br><br>
+
+6. 構成に「ホストの場所」「イメージ プロファイル」「ホストプロファイル」を選択し、「次へ」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266282-21dd7f00-8cb7-11eb-802a-e44feb69aded.png" width="80%">
+
+<br><br>
+
+7. 「Datacenter」を選択し、「次へ」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266283-22761580-8cb7-11eb-8341-10b161449683.png" width="80%">
+
+<br><br>
+
+8. 「FJT-Addon-for-FujitsuCustomImage_7.0.1-510.1.0」を選択し、「次へ」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266284-22761580-8cb7-11eb-9e9b-aebf8a3f886f.png" width="80%">
+
+<br><br>
+
+9. 「hp-ref」を選択し、「次へ」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266285-230eac00-8cb7-11eb-93bf-3fe100b399c1.png" width="80%">
+
+<br><br>
+
+10. 設定を確認し、「完了」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266287-230eac00-8cb7-11eb-8cb9-1bdae142dda7.png" width="80%">
+
+<br><br>
+
+11. 作成したデプロイルールが表示されます。
 「ルールの有効化/無効化」をクリックします。
 
-10. ルールを有効化し、「OK」をクリックします。
+<img src="https://user-images.githubusercontent.com/80091868/112266291-230eac00-8cb7-11eb-9645-95d904b65b09.png" width="80%">
+
+<br><br>
+
+12. 「rule-cesx02」を選択し、「有効化」をクリックします。  
+「rule-cesx02」下から上に移動したことを確認し、「OK」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266292-23a74280-8cb7-11eb-8f98-a0214632602b.png" width="80%">
+
+<br><br>
 
 # ４．Auto Deployの実行
-1. vm-vesx02の設定を開き、「セキュアブート」を無効化します。
 
-2. vm-vesx02のコンソールを開き、「EFI Network」を選択します。
+1. VMware Host Clientにログインします。
 
-3. ESXiがPXEブートされます。
+2. 「vm_cesx02」をパワーオンします。
 
-4. vCenterにPXEブートされたESXiが登録されます。
+3. vSphere Clientにログインします。
 
-1. esxiを右クリックし、「ホストプロファイル」-「ホストのカスタマイズの編集」をクリックします。
+4. 「cesx02.network.test」がインベントリに追加されるのを待ちます。
 
-2. 値を入力し、「OK」をクリックします。
+<img src="https://user-images.githubusercontent.com/80091868/112266295-23a74280-8cb7-11eb-9eeb-d8fd377ac8b4.png" width="80%">
 
-3. 「設定」をクリックします。
+<br><br>
 
-4. -「ホストプロファイル」をクリックします。
+5. 「cesx02.network.test」を右クリックし、「ホストプロファイル」-「ホストのカスタマイズの編集」をクリックします。
 
-5. 「コンプライアンスの確認」をクリックします。  
-⇒ステータスが日準拠であることを確認します。
+<img src="https://user-images.githubusercontent.com/80091868/112266297-243fd900-8cb7-11eb-91a7-64ac2b8d2fbe.png" width="80%">
 
-6. 「修正」をクリックし、「修正の事前チェック」をクリックします。
+<br><br>
 
-7. 「修正」をクリックし、「修正」をクリックします。
+6. IPアドレスとサブネットマスクを入力し、「OK」をクリックします。
 
-8. ESXiに再起動が入り、修正が適用されるのを待ちます。
+<img src="https://user-images.githubusercontent.com/80091868/112266300-24d86f80-8cb7-11eb-8086-fa7bcf7555a1.png" width="80%">
 
-9. 「コンプライアンスの確認」を再度行います。
-⇒準拠状態であることを確認します。
+<br><br>
+
+7. 「設定」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266303-24d86f80-8cb7-11eb-83e8-1edcc40265e7.png" width="80%">
+
+<br><br>
+
+8. 「ホストプロファイル」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266306-25710600-8cb7-11eb-8979-038ad9954c7b.png" width="80%">
+
+<br><br>
+
+9. 「修正」をクリックし、「修正」をクリックします。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266313-26099c80-8cb7-11eb-83c3-7e88b88df9c7.png" width="80%">
+<img src="https://user-images.githubusercontent.com/80091868/112266309-26099c80-8cb7-11eb-8c8c-32443afdf153.png" width="80%">
+
+<br><br>
+
+10. ESXiに再起動が入り、修正が適用されるのを待ちます。  
+再起動後、ステータスが「準拠」状態であることを確認します。
+
+<img src="https://user-images.githubusercontent.com/80091868/112266317-26a23300-8cb7-11eb-8886-ec4df451da95.png" width="80%">
 
 <br><br>
 
