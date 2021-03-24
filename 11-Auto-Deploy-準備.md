@@ -78,33 +78,21 @@ https://<vCenterのFQDN>/ui
 
 6. 「deploy-tftp.zip」をvnws01の/var/lib/tftpboot配下に配置し、以下コマンドを実行します。  
 ```
+### zipファイルの解凍
+
 [root@nwsv01 ~]# cd /var/lib/tftpboot
 [root@nwsv01 tftpboot]# unzip deploy-tftp.zip
-Archive:  deploy-tftp.zip
- extracting: snponly64.efi.testkey
- extracting: undionly.kpxe.vmw-hardwired
- extracting: undionly.kpxe
- extracting: undionly.0
- extracting: undionly.kpxe.vmw-hardwired-nomcast
- extracting: undionly.kpxe.nomcast
- extracting: snponly64.efi.officialkey
- extracting: undionly.kpxe.debugmore
- extracting: snponly64.efi.vmw-hardwired.testkey
- extracting: undionly.kpxe.debug
- extracting: snponly64.efi.vmw-hardwired
- extracting: snponly64.efi.vmw-hardwired.officialkey
- extracting: snponly64.efi
- extracting: tramp
-[root@nwsv01 tftpboot]#
-[root@nwsv01 tftpboot]#
+
+### 解凍したファイルが存在することを確認 
 [root@nwsv01 tftpboot]# ls
 deploy-tftp.zip              snponly64.efi.vmw-hardwired.officialkey  undionly.kpxe.debug
 snponly64.efi                snponly64.efi.vmw-hardwired.testkey      undionly.kpxe.debugmore
 snponly64.efi.officialkey    tramp                                    undionly.kpxe.nomcast
 snponly64.efi.testkey        undionly.0                               undionly.kpxe.vmw-hardwired
 snponly64.efi.vmw-hardwired  undionly.kpxe                            undionly.kpxe.vmw-hardwired-nomcast
-[root@nwsv01 tftpboot]#
 ```
+
+<br><br>
 
 # ３．オフラインバンドルのアップロード
 1. [my vmware](https://my.vmware.com/group/vmware/downloads/details?downloadGroup=OEM-ESXI70U1-FUJITSU&productId=974)から「VMware-ESXi-7.0.1.update01-16850804-Fujitsu-v510-1-offline_bundle.zip」をダウンロードします。
@@ -115,33 +103,30 @@ snponly64.efi.vmw-hardwired  undionly.kpxe                            undionly.k
 
 <br><br>
 
-4. 「ソフトウェア デポ」をクリックします。
+3. 「ソフトウェア デポ」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112123315-812e8700-8c04-11eb-8502-34a10aec7a33.png" width="80%">
 
 <br><br>
 
-5. 「インポート」をクリックします。
+4. 「インポート」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112123317-812e8700-8c04-11eb-9e2b-2b660f95a3e2.png" width="80%">
 
 <br><br>
 
-6. 「参照」をクリックし、ダウンロードしたオフラインバンドルを選択します。
+5. 「参照」をクリックし、ダウンロードしたオフラインバンドルを選択します。
 ソフトウェア デポの名前を入力し、「アップロード」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112123320-81c71d80-8c04-11eb-8136-800bdc8b5ae6.png" width="80%">
 
 <br><br>
 
-7. インポートしたオフラインバンドルの情報が画面に表示されます。
+6. インポートしたオフラインバンドルの情報が画面に表示されます。
 
 <img src="https://user-images.githubusercontent.com/80091868/112123322-81c71d80-8c04-11eb-9aab-7a78cb2c4e5d.png" width="80%">
 
 <br><br>
-
-
-
 
 # あとがき
 次項：[[「12 Auto Deploy 実行」|12 Auto Deploy 実行]] 
