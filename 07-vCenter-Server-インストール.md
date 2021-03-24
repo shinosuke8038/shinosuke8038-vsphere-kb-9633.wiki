@@ -57,7 +57,7 @@ ope01@vcli:/media/ope01/VMware VCSA/vcsa-ui-installer/lin64$ ./installer
 
 <br><br>
 
-3. EULAを確認し、「次へ」をクリックします。
+3. 同意にチェックを入れ、「次へ」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112093080-2da84300-8bdc-11eb-9d75-9c59e56e679f.png" width="80%">
 
