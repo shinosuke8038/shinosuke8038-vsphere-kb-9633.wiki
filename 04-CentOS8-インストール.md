@@ -169,7 +169,7 @@ CD/DVD メディア | CentOSのISOファイル
 
 <br><br>
 
-17. 再起動後、ログインプロンプトが表示されます。
+17. 再起動後、ログインプロンプトが表示されることを確認します。
 <img src="https://user-images.githubusercontent.com/80091868/111738618-02181680-88c5-11eb-9b2e-3120d08b0e55.png" width="80%">
 
 <br><br>
