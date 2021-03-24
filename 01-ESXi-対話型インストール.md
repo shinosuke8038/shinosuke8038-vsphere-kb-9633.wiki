@@ -18,7 +18,7 @@ ESXiのインストールと一言で言ってもインストール方法は複�
 
 <br>
   
-本項では富士通のカスタムISOをダウンロードしました。  
+本項では以下の富士通のカスタムISOをダウンロードしました。  
 
 <img src="https://user-images.githubusercontent.com/80091868/110273217-6dcdca00-800f-11eb-8b24-7fec91d51c4a.JPG" width="60%">
 
