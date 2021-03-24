@@ -8,7 +8,7 @@ nwsv01にrootユーザでログインして以下手順を実施します。
 # １．パッケージのインストール
 以下コマンドを実行し、tftp-server , xinetdをインストールします。  
 ```
-[root@vnws01 ~]# dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install tftp-server xinetd
+[root@vnws01 ~]# dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install tftp-server
 ```
 
 <br><br>
@@ -32,7 +32,7 @@ cockpit dhcp dhcpv6-client dns ssh tftp
 # ３．サービスの起動・自動起動の有効化
 
 ```
-[root@vnws01 ~]# systemctl enable --now xinetd
+[root@vnws01 ~]# systemctl enable --now tftp
 ```
 
 <br><br>
