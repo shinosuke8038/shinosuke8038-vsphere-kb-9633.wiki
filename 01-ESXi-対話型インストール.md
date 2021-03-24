@@ -29,7 +29,7 @@ ESXiのインストールと一言で言ってもインストール方法は複�
 
 <br>
 
-本項では[Rufus](https://rufus.ie/ja_JP.html)を使用してブータブルUSBを作成しました。  
+ブータブルUSBは[Rufus](https://rufus.ie/ja_JP.html)を使用して作成します。  
 1. PCにUSBメモリを差し込み、Rufusを起動  
 2. 「デバイス」にUSBメモリを選択  
 3. 「ブートの種類」で「ディスクまたはISOイメージ」を選択します。
