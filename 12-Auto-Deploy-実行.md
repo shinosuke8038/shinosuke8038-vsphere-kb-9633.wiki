@@ -67,6 +67,12 @@ systemctl restart dhcpd
 
 5. 名前とルールを入力し、「次へ」をクリックします。  
 
+項目 | 値
+--- | --- 
+名前 | rule-cesx02
+パターン| IPv4
+IPアドレス| 192.168.0.12
+
 <img src="https://user-images.githubusercontent.com/80091868/112266280-21dd7f00-8cb7-11eb-91cd-87fda7e7ebbe.png" width="80%">
 
 <br><br>
@@ -101,7 +107,7 @@ systemctl restart dhcpd
 
 <br><br>
 
-11. 作成したデプロイルールが表示されます。
+11. 作成したデプロイルールが表示されます。  
 「ルールの有効化/無効化」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266291-230eac00-8cb7-11eb-9645-95d904b65b09.png" width="80%">
@@ -121,46 +127,48 @@ systemctl restart dhcpd
 
 2. 「vm_cesx02」をパワーオンします。
 
-3. vSphere Clientにログインします。
+3. 「vm_cesx02」のコンソールを開き、ESXiがブートしていることを確認します。
 
-4. 「cesx02.network.test」がインベントリに追加されるのを待ちます。
+4. vSphere Clientにログインします。
+
+5. 「cesx02.network.test」がインベントリに追加されるのを待ちます。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266295-23a74280-8cb7-11eb-9eeb-d8fd377ac8b4.png" width="80%">
 
 <br><br>
 
-5. 「cesx02.network.test」を右クリックし、「ホストプロファイル」-「ホストのカスタマイズの編集」をクリックします。
+6. 「cesx02.network.test」を右クリックし、「ホストプロファイル」-「ホストのカスタマイズの編集」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266297-243fd900-8cb7-11eb-91a7-64ac2b8d2fbe.png" width="80%">
 
 <br><br>
 
-6. IPアドレスとサブネットマスクを入力し、「OK」をクリックします。
+7. IPアドレスとサブネットマスクを入力し、「OK」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266300-24d86f80-8cb7-11eb-8086-fa7bcf7555a1.png" width="80%">
 
 <br><br>
 
-7. 「設定」をクリックします。
+8. 「設定」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266303-24d86f80-8cb7-11eb-83e8-1edcc40265e7.png" width="80%">
 
 <br><br>
 
-8. 「ホストプロファイル」をクリックします。
+9. 「ホストプロファイル」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266306-25710600-8cb7-11eb-8979-038ad9954c7b.png" width="80%">
 
 <br><br>
 
-9. 「修正」をクリックし、「修正」をクリックします。
+10. 「修正」をクリックし、「修正」をクリックします。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266313-26099c80-8cb7-11eb-83c3-7e88b88df9c7.png" width="80%">
 <img src="https://user-images.githubusercontent.com/80091868/112266309-26099c80-8cb7-11eb-8c8c-32443afdf153.png" width="80%">
 
 <br><br>
 
-10. ESXiに再起動が入り、修正が適用されるのを待ちます。  
+11. ESXiに再起動が入り、修正が適用されるのを待ちます。  
 再起動後、ステータスが「準拠」状態であることを確認します。
 
 <img src="https://user-images.githubusercontent.com/80091868/112266317-26a23300-8cb7-11eb-8886-ec4df451da95.png" width="80%">
