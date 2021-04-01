@@ -8,7 +8,7 @@ nwsv01にrootユーザでログインして以下手順を実施します。
 # １．パッケージのインストール
 以下コマンドを実行し、dhcp-serverをインストールします。  
 ```
-[root@vnws01 ~]# dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install dhcp-server
+[root@nwsv01 ~]# dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install dhcp-server
 ```
 
 <br><br>
@@ -17,7 +17,7 @@ nwsv01にrootユーザでログインして以下手順を実施します。
 ※cesx02のMACアドレスは未決であるため暫定の値を入れています。
 
 ```
-[root@vnws01 ~]# vi /etc/dhcp/dhcpd.conf
+[root@nwsv01 ~]# vi /etc/dhcp/dhcpd.conf
 ```
 
 >/etc/dhcp/dhcpd.conf
@@ -57,13 +57,13 @@ host cesx02 {
 
 ```
 ### dhcpサービスを許可
-[root@vnws01]# firewall-cmd --permanent --add-service=dhcp --zone=public
+[root@nwsv01]# firewall-cmd --permanent --add-service=dhcp --zone=public
 success
-[root@vnws01]# firewall-cmd --reload
+[root@nwsv01]# firewall-cmd --reload
 success
 
 ### 許可サービスにdhcpが追加されていることを確認
-[root@vnws01]# firewall-cmd --permanent --list-services --zone=public
+[root@nwsv01]# firewall-cmd --permanent --list-services --zone=public
 cockpit dhcp dhcpv6-client dns ssh
 ```
 
@@ -72,7 +72,7 @@ cockpit dhcp dhcpv6-client dns ssh
 # ４．サービスの起動・自動起動の有効化
 
 ```
-[root@vnws01 ~]# systemctl enable --now dhcpd
+[root@nwsv01 ~]# systemctl enable --now dhcpd
 ```
 
 <br><br>
