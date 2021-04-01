@@ -8,41 +8,41 @@
 # １．OS基本設定
 1. rootユーザでログインします。
 ```
-[root@vnws01]
+[root@nwsv01]
 ```
 
 2. SELinuxを無効化します。
 ```
 ### SELinuxの状態を確認
-[root@vnws01] getenforce  
+[root@nwsv01] getenforce  
 Enforcing  
 
 ### 「SELINUX=enforcing」を「SELINUX=disabled」に修正
-[root@vnws01] vi /etc/selinux/config  
+[root@nwsv01] vi /etc/selinux/config  
 
 ### 再起動後に、SELinuxの状態を確認
-[root@vnws01] reboot  
-[root@vnws01] getenforce
+[root@nwsv01] reboot  
+[root@nwsv01] getenforce
 Disabled
 
 ```
 3. IPアドレスを設定します。  
 ```
 ### コネクションの確認
-[root@vnws01]# nmcli con show
+[root@nwsv01]# nmcli con show
 NAME    UUID                                  TYPE      DEVICE
 ens192  XXXXXXXX-XXXX-XXXX-XXXXXXXXXXXXXXXXX  ethernet  ens192
 
 ### IPアドレスと自動接続の設定
-[root@vnws01]# nmcli con mod ens192 ipv4.method manual ipv4.address 192.168.0.22/24
-[root@vnws01]# nmcli con mod ens192 autoconnect yes
+[root@nwsv01]# nmcli con mod ens192 ipv4.method manual ipv4.address 192.168.0.22/24
+[root@nwsv01]# nmcli con mod ens192 autoconnect yes
 
 ### コネクションの接続
-[root@vnws01]# nmcli con up ens192
+[root@nwsv01]# nmcli con up ens192
 Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/X)
 
 ### IPアドレスが設定されていることを確認
-[root@vnws01]# ip a
+[root@nwsv01]# ip a
 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -75,13 +75,13 @@ Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkMa
 3. コンソールで以下コマンドを実行します。
 ```
 ### ISOファイルのマウント先のディレクトリを作成
-[root@vnws01]# mkdir /media/centos8
+[root@nwsv01]# mkdir /media/centos8
 
 ### ISOファイルのマウント
-[root@vnws01]# mount -t iso9660 -o ro,loop /dev/sr0 /media/centos8
+[root@nwsv01]# mount -t iso9660 -o ro,loop /dev/sr0 /media/centos8
 
 ###リポジトリ設定ファイルの作成
-[root@vnws01]# vi /etc/yum.repos.d/InstallMedia.repo
+[root@nwsv01]# vi /etc/yum.repos.d/InstallMedia.repo
 
 ---以下、InstallMedia.repoの内容---
 [InstallMedia-BaseOS]
@@ -110,19 +110,19 @@ gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-centosofficial
 
 1. パッケージのインストール
 ```
-[root@vnws01] dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install bind bind-chroot bind-utils
+[root@nwsv01] dnf -y --disablerepo=\* --enablerepo=InstallMedia-* install bind bind-chroot bind-utils
 ```
 2. named.confの編集  
 ```
 ### named.confをコピー
-[root@vnws01]# cd /etc
-[root@vnws01]# cp -p named.conf named.conf_`date +%Y%m%d`
-[root@vnws01]# ls
+[root@nwsv01]# cd /etc
+[root@nwsv01]# cp -p named.conf named.conf_`date +%Y%m%d`
+[root@nwsv01]# ls
 crypto-policies  named       named.conf_20210312  named.root.key  protocols
 localtime        named.conf  named.rfc1912.zones  pki             services
 
 ### named.confを編集
-[root@vnws01]# vi named.conf
+[root@nwsv01]# vi named.conf
 ```
 > named.conf
 ```
@@ -183,8 +183,8 @@ view "internal" {
 
 4. 正引きゾーンファイルの作成
 ```
-[root@vnws01] cd /var/named
-[root@vnws01] vi network.test
+[root@nwsv01] cd /var/named
+[root@nwsv01] vi network.test
 ```
 > network.test
 ```
@@ -209,8 +209,8 @@ vcin01           IN      A      192.168.0.23
 
 5. 逆引きゾーンファイルの作成
 ```
-[root@vnws01] cd /var/named
-[root@vnws01] vi 0.168.192.in-addr.arpa.rev
+[root@nwsv01] cd /var/named
+[root@nwsv01] vi 0.168.192.in-addr.arpa.rev
 ```
 > 0.168.192.in-addr.arpa.rev
 ```
@@ -236,19 +236,19 @@ $TTL 3600
 6. firewall設定
 ```
 ### dnsサービスを許可
-[root@vnws01]# firewall-cmd --permanent --add-service=dns --zone=public
+[root@nwsv01]# firewall-cmd --permanent --add-service=dns --zone=public
 success
-[root@vnws01]# firewall-cmd --reload
+[root@nwsv01]# firewall-cmd --reload
 success
 
 ### 許可サービスにdnsが追加されていることを確認
-[root@vnws01]# firewall-cmd --permanent --list-services --zone=public
+[root@nwsv01]# firewall-cmd --permanent --list-services --zone=public
 cockpit dhcpv6-client dns ssh
 ```
 
 7. bind-chrootの起動
 ```
-[root@vnws01]# systemctl enable --now named-chroot
+[root@nwsv01]# systemctl enable --now named-chroot
 ```
 <br>
 
@@ -257,7 +257,7 @@ cockpit dhcpv6-client dns ssh
 1. NetworkManager 設定で DNS 処理を無効にする
 ```
 ### 設定ファイルを作成
-[root@vnws01]# vi /etc/NetworkManager/conf.d/90-dns-none.conf
+[root@nwsv01]# vi /etc/NetworkManager/conf.d/90-dns-none.conf
 
 ---以下、90-dns-none.confのファイル内容---
 [main]
@@ -268,17 +268,17 @@ dns=none
 2. 名前解決に使用するDNSサーバを指定
 ```
 ### 設定ファイルの編集
-[root@vnws01]# vi /etc/resolv.conf
+[root@nwsv01]# vi /etc/resolv.conf
 
 ---以下、resolv.confのファイル内容---
 nameserver     192.168.0.22
 domain         network.test
 ---以上、resolv.confのファイル内容---
 
-[root@vnws01]# systemctl reload NetworkManager
+[root@nwsv01]# systemctl reload NetworkManager
 
 ### NetworkManagerによりresolv.confが上書きされていないことを確認
-[root@vnws01]# cat /etc/resolv.conf
+[root@nwsv01]# cat /etc/resolv.conf
 nameserver     192.168.0.22
 domain         network.test
 ```
