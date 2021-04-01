@@ -76,7 +76,7 @@ https://<vCenterのFQDN>/ui
 
 5. 「deploy-tftp.zip」がダウンロードされます。
 
-6. 「deploy-tftp.zip」をvnws01の/var/lib/tftpboot配下に配置し、以下コマンドを実行します。  
+6. 「deploy-tftp.zip」をnwsv01の/var/lib/tftpboot配下に配置し、以下コマンドを実行します。  
 ```
 ### zipファイルの解凍
 
