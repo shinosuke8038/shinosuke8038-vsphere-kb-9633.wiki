@@ -45,6 +45,9 @@ https://<vCenterのFQDN>:5480
 
 <br><br>
 
+7. vSphere Clientにログイン済の場合は再ログインを行います。
+
+<br><br>
 
 # ２．TFTP サーバへの資材の配置
 1. vSphere Clientへログインします。   
